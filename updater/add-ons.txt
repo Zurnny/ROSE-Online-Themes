@@ -1,0 +1,32 @@
+dps_meter|DPS Meter|Your damage per second under the target, with a countdown to the kill.
+monster_info|Monster Info|A monster's class, element and stats at the target.
+monster_levels|Monster Levels|The level above monster names.
+fight_review|Fight Review|A summary after a longer fight: time, damage, average, best 10 seconds and your best time.
+summon_info|Summon Info|HP, range and a low-HP warning for your summons.
+character_tabs|Character Info Tabs|Character Info in four tabs: Stats, Combat, Currency and EXP.
+exp_zulie_per_hour|EXP and Zulie per Hour|Point at the EXP bar, or at Zulie in Character Info.
+third_bar|Third Skill Bar|Another page of your first skill bar, always on the screen, with keys of its own. Off at the start: Add-ons window, HUD.
+weapon_slot|Weapon Slot|Your weapon or ammo beside the HUD bars, with durability and element.
+hud_layout|Zulie and Class on the HUD|Zulie on the HUD, and where your class is shown.
+shield_mana_bars|Shield and Mana Bars|Larger shield and mana bars over heads, in four sizes.
+arena_group_tabs|Arenas and Group Tabs|The Arenas and Group windows as one window with two tabs.
+clan_online|Clan Members Online|How many of your clan are online, on top of a chat tab for clan chat.
+buff_icons|Buff Icons|Show, hide and resize the buff icons in party and group.
+low_hp_rows|Low HP Rows|Party and group rows turn orange when low, red when dead.
+sort_button|Sort Button|Shows your inventory and storage sorted by type, quality, name or amount.
+quick_change|Quick Change|Two gear sets and two costume sets for each character: save what you wear, change with one click. It works out of combat.
+max_craft|Max Craft|A Max button in the crafting window.
+item_label_background|Drop Labels|The names of dropped items: a background, a border in the color of the name, and three sizes.
+message_colors|Message Colors|Your own color for each kind of chat message (Options > Chat).
+shops_directions|Marked Shops and Directions|Mark shops, keep places on the World Map, and be led there.
+compass|Compass|A compass round the minimap, and a minimap that turns with you.
+minimap_window|Minimap Window|An element chart under the minimized minimap.
+dungeon_log|Dungeon Timer and Log|A dungeon timer, and a log of each character's runs with DPS, best times and loot.
+loot_log|Loot Log|What you picked up, sold, bought and traded, with a button on the minimap.
+world_map|World Map|Planet tabs that show how the maps connect, search, gates to click, the way on the map, and a small map to keep open. It can lead you to a place if you also take Marked Shops and Directions.
+quest_journal|Quest Journal|A tab in the quest window with the quests of the game by planet and map: who starts them, what to do, and what you have done. It can lead you to the next step if you also take Marked Shops and Directions.
+dungeon_maps|Dungeon Maps|Maps with bosses, quests and a to-do list in the World Map. They are in the World Map.
+controller_layout|Controller Layout|A picture of your controller with what each button does (Options > Gamepad).
+chat_keys|Chat Lets Go of the Keys|Your F keys and number keys work again when you are not writing in the chat.
+number_pad|Number Pad 7-8-9|The number pad with 7-8-9 on top, like a keyboard.
+accessibility|Accessibility and Color Blind|High contrast, less flashing, easier clicking, and color blind colors.

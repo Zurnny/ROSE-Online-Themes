@@ -18,7 +18,7 @@ quick_change|Quick Change|Two gear sets and two costume sets for each character:
 max_craft|Max Craft|A Max button in the crafting window.
 item_label_background|Drop Labels|The names of dropped items: a background, a border in the color of the name, and three sizes.
 message_colors|Message Colors|Your own color for each kind of chat message (Options > Chat).
-shops_directions|Marked Shops and Directions|Mark shops, keep places on the World Map, and be led there.
+shops_directions|Marked Shops and Directions|Mark shops, keep places on the World Map, and follow a golden trail to them.
 compass|Compass|A compass round the minimap, and a minimap that turns with you.
 minimap_window|Minimap Window|An element chart under the minimized minimap.
 dungeon_log|Dungeon Timer and Log|A dungeon timer, and a log of each character's runs with DPS, best times and loot.

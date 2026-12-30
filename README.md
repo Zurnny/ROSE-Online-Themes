@@ -4,7 +4,7 @@ Package of themes for the ROSE Online Game
 - **Steampunk** and **ROSE + Extras**: two full themes with every add-on built in. You can switch each add-on on or off in the game.
 - **ROSE Add-ons**: the game's normal look with only the add-ons you pick.
 
-**Version: December 30, 2026.** New: costume sets and a Save button for Quick Change, and a What's new window that opens once after each update.
+**Version: December 30, 2026 (evening).** New: a golden trail on the ground that leads you (Add-ons window > Map & Windows > Directions), costume sets and a Save button for Quick Change, and a What's new window that opens once after each update.
 
 ## Install with the updater
 

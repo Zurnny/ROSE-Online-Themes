@@ -26,7 +26,7 @@ It opens a small window with buttons, puts the themes in your game folder and ke
 4. Click **Install** beside Steampunk and ROSE + Extras for the full themes. Or tick the add-ons you want below and click **Install** there.
 5. In the game, pick your theme in Options > Interface > Theme.
 
-Start it again any time. The button says **Update** when there is a newer version. Changed your mind about an add-on? Tick or untick it and click **Save my choice**.
+Start it again any time. When there is a newer version, click **Update all**: it updates everything you have installed. New add-ons are gold and say "(new)"; tick the ones you want first. Changed your mind about an add-on? Tick or untick it and click **Save my choice**.
 
 It is plain text, so you can read what it does (right-click > Edit). It only changes the folders `steampunk`, `rose_extras` and `rose_addons` in `Data\ui\themes`, and it asks for no names or passwords.
 

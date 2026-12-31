@@ -117,6 +117,12 @@ function Installed-Addons {
     return $found
 }
 
+# The theme has a folder for every add-on there was when it was made. No folder: that add-on is newer.
+function Is-New($id) {
+    $folder = Path-Of $place 'rose_addons' 'addons'
+    return ((Has $folder) -and -not (Has (Path-Of $folder $id)))
+}
+
 function Download($url, $file, $what, $size) {
     Tell "Downloading $what ..."
     $script:client = New-Object Net.WebClient
@@ -236,6 +242,21 @@ function Take-Out {
     $script:taken = $true
     Tell 'ROSE Add-ons is out of your game folder.' 'good'
 }
+# Which of the two are here and not the newest
+function Old-Ones {
+    $old = @()
+    if (-not ($newFull -and $newAddons)) { return $old }
+    foreach ($theme in $Full) { if ((Here $theme) -ne '' -and (Here $theme) -ne $newFull.Tag -and $old -notcontains 'full') { $old += 'full' } }
+    if ((Here 'rose_addons') -ne '' -and (Here 'rose_addons') -ne $newAddons.Tag) { $old += 'addons' }
+    return $old
+}
+function Update-All {
+    $old = @(Old-Ones)
+    if ($old -contains 'addons' -and @($boxes | Where-Object { $_.Checked }).Count -eq 0) { Nice 'Tick at least one add-on, or take ROSE Add-ons out with the button.' }
+    if ($old -contains 'full') { Put-Full }
+    if ($old -contains 'addons') { Put-Addons }
+    Tell 'Done. Everything is the newest version now.' 'good'
+}
 # Runs one of them: the buttons wait, and what goes wrong is told in the window.
 function Run($action) {
     if ($script:busy) { return }
@@ -323,10 +344,11 @@ $all  = Button $b2 12 368 90 28 'Tick all'
 $none = Button $b2 108 368 90 28 'Untick all'
 $out  = Button $b2 560 368 186 28 'Remove ROSE Add-ons'
 
-$status = Line $form 14 553 650 48 ''
+$status = Line $form 14 553 500 48 ''
 $bar = New-Object Windows.Forms.ProgressBar
-$bar = Put $bar $form 14 604 650 12 ''
+$bar = Put $bar $form 14 604 500 12 ''
 $bar.Visible = $false
+$goAll = Button $form 522 580 146 34 'Update all' $true
 $close = Button $form 676 580 100 34 'Close'
 $boxes = @()
 
@@ -356,6 +378,8 @@ function Show-State {
     $ticked = 0; $other = $false
     foreach ($box in $boxes) {
         $box.Enabled = $free
+        $box.Text = $box.Tag.Name; $box.ForeColor = Color 240 240 235
+        if ($have -ne '' -and (Is-New $box.Tag.Id)) { $box.Text += '  (new)'; $box.ForeColor = Color 250 200 90 }
         if ($box.Checked) { $ticked++ }
         if ($box.Checked -ne [bool]$in[$box.Tag.Id]) { $other = $true }
     }
@@ -366,9 +390,15 @@ function Show-State {
     elseif (-not $ready) { $stateAddons.Text = "Installed, with $n"; $stateAddons.ForeColor = Color 180 180 172 }
     elseif ($have -eq $newAddons.Tag) { $stateAddons.Text = "Installed with $n, and the newest version"; $stateAddons.ForeColor = Color 130 215 120; $goAddons.Text = 'Install again' }
     else { $stateAddons.Text = "Installed with $n, and there is a newer version"; $stateAddons.ForeColor = Color 250 200 90; $goAddons.Text = 'Update' }
-    if ($have -ne '' -and $other) { $goAddons.Text = 'Save my choice' }
+    if ($have -ne '' -and $other -and $goAddons.Text -ne 'Update') { $goAddons.Text = 'Save my choice' }
     $goAddons.Enabled = $free -and $ready -and $ticked -gt 0
     Paint-Button $goAddons
+    $old = @(Old-Ones)
+    $goAll.Visible = (Here $Full[0]) -ne '' -or (Here $Full[1]) -ne '' -or $have -ne ''
+    $goAll.Text = 'Update all'
+    if ($ready -and $old.Count -eq 0) { $goAll.Text = 'All up to date' }
+    $goAll.Enabled = $free -and $old.Count -gt 0
+    Paint-Button $goAll
     $all.Enabled = $free -and $boxes.Count -gt 0
     $none.Enabled = $all.Enabled
     $out.Visible = $have -ne ''
@@ -416,11 +446,16 @@ function Look-Up {
     $script:busy = $false
     $about.Text = $tell
     Show-State
-    Tell 'Close the game before you install or change something.'
+    $new = @($boxes | Where-Object { $_.Text.EndsWith('(new)') } | ForEach-Object { $_.Tag.Name })
+    if ($new.Count -eq 1) { Tell "New add-on: $($new[0]). Tick it if you want it. Then close the game and click Update all." 'warn' }
+    elseif ($new.Count -gt 1) { Tell "There are $($new.Count) new add-ons. Tick the ones you want. Then close the game and click Update all." 'warn' }
+    elseif (@(Old-Ones).Count -gt 0) { Tell 'There is a newer version. Close the game, then click Update all.' 'warn' }
+    else { Tell 'Close the game before you install or change something.' }
 }
 
 $goFull.Add_Click({ Run { Put-Full } })
 $goAddons.Add_Click({ Run { Put-Addons } })
+$goAll.Add_Click({ Run { Update-All } })
 $out.Add_Click({ Run { Take-Out }; if ((Here 'rose_addons') -eq '') { Tick-All $false } })
 $all.Add_Click({ Tick-All $true })
 $none.Add_Click({ Tick-All $false })

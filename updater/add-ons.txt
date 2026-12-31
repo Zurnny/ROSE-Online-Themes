@@ -15,7 +15,6 @@ buff_icons|Buff Icons|Show, hide and resize the buff icons in party and group.
 low_hp_rows|Low HP Rows|Party and group rows turn orange when low, red when dead.
 sort_button|Sort Button|Shows your inventory and storage sorted by type, quality, name or amount.
 quick_change|Quick Change|Two gear sets and two costume sets for each character: save what you wear, change with one click. It works out of combat.
-builds|Builds|Two sets of stats and job skills for each character, with one click to switch: stats, skills, skill bars and gear. Take Quick Change too: it takes your gear off and puts it back on, which the game asks for when stats are reset.
 max_craft|Max Craft|A Max button in the crafting window.
 item_label_background|Drop Labels|The names of dropped items: a background, a border in the color of the name, and three sizes.
 message_colors|Message Colors|Your own color for each kind of chat message (Options > Chat).

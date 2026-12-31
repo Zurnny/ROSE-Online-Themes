@@ -12,7 +12,7 @@ Package of themes for the ROSE Online Game
 
 All three are also there as single add-ons.
 
-Also new since December 28: Builds (two sets of stats and job skills with one click to switch), a golden trail on the ground that leads you, gear and costume sets (Quick Change), a third skill bar, and a What's new window that opens once after each update. If your version is from before 11:30 PM (New York time) on December 30, please update: the game could crash when a window closed.
+Also new since December 28: a golden trail on the ground that leads you, gear and costume sets (Quick Change), a third skill bar, and a What's new window that opens once after each update. If your version is from before 11:30 PM (New York time) on December 30, please update: the game could crash when a window closed.
 
 ### Languages in short
 
@@ -20,14 +20,6 @@ Also new since December 28: Builds (two sets of stats and job skills with one cl
 - The bubble translation is a phrasebook inside the theme. Nothing goes online, and it only knows common words, so don't expect perfect sentences. It works for speech bubbles, not for the lines in the chat window.
 - You can turn the bubble translation off in the Add-ons window, under Party & Social. "Put all back" for the group names is there too.
 - A wrong or odd word? Send a screenshot.
-
-### Builds in short
-
-1. In Character Info, scroll to the bottom of the Stats tab. Click **Save**, then **Build 1**.
-2. Change your stats and skills to how you want the other build, and save it as **Build 2**.
-3. Click a build in the small box on your screen to switch. Move the mouse a little while the box asks for it.
-
-You need Stat Point Retraining and Job Skill Retraining on the Item Mall tab of your Skills window, and room in your bag for the gear you are wearing. Unique skills are never touched. If you pick single add-ons, take Quick Change too.
 
 ## Install with the updater
 

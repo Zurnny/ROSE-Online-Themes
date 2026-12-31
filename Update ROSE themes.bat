@@ -432,6 +432,7 @@ function Look-Up {
     }
     $in = Installed-Addons
     $rows = [int][Math]::Ceiling($list.Count / 3.0)
+    $step = [Math]::Min(21, [int][Math]::Floor(240 / [Math]::Max(1, $rows)))   # a longer list: the rows move closer together
     $script:busy = $true
     for ($i = 0; $i -lt $list.Count; $i++) {
         $box = New-Object Windows.Forms.CheckBox
@@ -441,7 +442,7 @@ function Look-Up {
         $box.Add_CheckedChanged({ if (-not $script:busy) { Show-State } })
         $box.Add_MouseEnter({ $about.Text = "$($this.Tag.Name): $($this.Tag.About)" })
         $box.Add_Enter({ $about.Text = "$($this.Tag.Name): $($this.Tag.About)" })
-        $script:boxes += (Put $box $b2 (14 + 246 * [Math]::Floor($i / $rows)) (84 + 21 * ($i % $rows)) 240 21 $list[$i].Name)
+        $script:boxes += (Put $box $b2 (14 + 246 * [Math]::Floor($i / $rows)) (84 + $step * ($i % $rows)) 240 $step $list[$i].Name)
     }
     $script:busy = $false
     $about.Text = $tell

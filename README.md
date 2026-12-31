@@ -4,11 +4,22 @@ Package of themes for the ROSE Online Game
 - **Steampunk** and **ROSE + Extras**: two full themes with every add-on built in. You can switch each add-on on or off in the game.
 - **ROSE Add-ons**: the game's normal look with only the add-ons you pick.
 
-**Version: December 30, 2026 (night).** New: **Builds**, two sets of stats and job skills for each character with one click to switch between them. It puts back your stats, skills, skill bars and gear.
+**Version: December 31, 2026.** New:
 
-Fixed tonight: the game could crash when a window closed, during a Builds switch or while you closed the game. The Dungeon Log no longer misses your loot when you log in inside a dungeon. If you downloaded the themes before 11:30 PM (New York time) on December 30, please update.
+- **More languages**: Spanish, Filipino, Russian, German, Vietnamese, Japanese and Traditional Chinese for the windows, next to the game's own English, Portuguese and French. Pick one in Options > Interface > Language.
+- **Translated speech bubbles**: when a player near you writes in another of these ten languages, a rough translation into yours shows under their words.
+- **Group names where you want them**: hold Shift and drag a name in the group list to change the order, or drop it anywhere on the screen.
 
-Also new since December 28: a golden trail on the ground that leads you, gear and costume sets (Quick Change), a third skill bar, and a What's new window that opens once after each update.
+All three are also there as single add-ons.
+
+Also new since December 28: Builds (two sets of stats and job skills with one click to switch), a golden trail on the ground that leads you, gear and costume sets (Quick Change), a third skill bar, and a What's new window that opens once after each update. If your version is from before 11:30 PM (New York time) on December 30, please update: the game could crash when a window closed.
+
+### Languages in short
+
+- Names of items, skills and quests, what NPCs say and system messages come from the game and stay in English. So do the choices inside drop-down lists, the dungeon guides and the login and character screens.
+- The bubble translation is a phrasebook inside the theme. Nothing goes online, and it only knows common words, so don't expect perfect sentences. It works for speech bubbles, not for the lines in the chat window.
+- You can turn the bubble translation off in the Add-ons window, under Party & Social. "Put all back" for the group names is there too.
+- A wrong or odd word? Send a screenshot.
 
 ### Builds in short
 

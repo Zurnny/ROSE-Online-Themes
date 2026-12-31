@@ -29,5 +29,8 @@ quest_journal|Quest Journal|A tab in the quest window with the quests of the gam
 dungeon_maps|Dungeon Maps|Maps with bosses, quests and a to-do list in the World Map. They are in the World Map.
 controller_layout|Controller Layout|A picture of your controller with what each button does (Options > Gamepad).
 chat_keys|Chat Lets Go of the Keys|Your F keys and number keys work again when you are not writing in the chat.
+languages|More Languages|Spanish, Filipino, Russian, German, Vietnamese, Japanese and Chinese for the windows (Options > Interface > Language).
+chat_tr|Translated Speech Bubbles|What players near you write, with a rough translation in your language under it.
+group_names|Group Names|Hold Shift and drag the names in the group list: in your own order, or anywhere on the screen.
 number_pad|Number Pad 7-8-9|The number pad with 7-8-9 on top, like a keyboard.
 accessibility|Accessibility and Color Blind|High contrast, less flashing, easier clicking, and color blind colors.

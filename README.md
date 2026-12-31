@@ -6,6 +6,8 @@ Package of themes for the ROSE Online Game
 
 **Version: December 30, 2026 (night).** New: **Builds**, two sets of stats and job skills for each character with one click to switch between them. It puts back your stats, skills, skill bars and gear.
 
+Fixed tonight: the game could crash when a window closed, during a Builds switch or while you closed the game. If you downloaded the themes before 10:30 PM (New York time) on December 30, please update.
+
 Also new since December 28: a golden trail on the ground that leads you, gear and costume sets (Quick Change), a third skill bar, and a What's new window that opens once after each update.
 
 ### Builds in short

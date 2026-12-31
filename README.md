@@ -21,7 +21,7 @@ You need Stat Point Retraining and Job Skill Retraining on the Item Mall tab of 
 It opens a small window with buttons, puts the themes in your game folder and keeps them up to date.
 
 1. Click **Update ROSE themes.bat** above, then the download button (Download raw file) at the top right of the text.
-2. Put it in your ROSE Online folder, usually `C:\Program Files\ROSE Online`.
+2. Put it in your ROSE Online folder, usually `C:\Program Files\ROSE Online`, or in a folder inside it.
 3. Close the game and double-click the file. Windows may warn you, as it does with any script from the internet: choose More info, then Run anyway. If it asks for permission to make changes, that is because the game is in Program Files.
 4. Click **Install** beside Steampunk and ROSE + Extras for the full themes. Or tick the add-ons you want below and click **Install** there.
 5. In the game, pick your theme in Options > Interface > Theme.

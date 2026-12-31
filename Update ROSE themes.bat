@@ -11,7 +11,8 @@ rem     - ROSE Add-ons, the game's normal look with only the add-ons you tick
 rem   They come from  https://github.com/Zurnny/ROSE-Online-Themes
 rem
 rem   How to use it: put this file in your ROSE Online folder (usually
-rem   C:\Program Files\ROSE Online), close the game, and double-click it.
+rem   C:\Program Files\ROSE Online) or in a folder inside it, close the game,
+rem   and double-click it.
 rem   Start it again any time to update, or to add and remove add-ons.
 rem
 rem   What it changes: only these folders, nothing else of the game.
@@ -432,13 +433,18 @@ $form.Add_FormClosing({
 })
 
 # ---------------------------------------------------------------------------
-#  Start: find the ROSE Online folder. Where this file is, a usual place, or ask.
+#  Start: find the ROSE Online folder. Where this file is, above it, or a usual place.
 # ---------------------------------------------------------------------------
 try {
     $here = [IO.Path]::GetDirectoryName($env:SELF)
     $game = $null
-    if (Is-Rose $here) { $game = $here }
-    else {
+    # (a download from GitHub is often unzipped into a folder of its own: so the folders above this one count too)
+    $folder = $here
+    for ($i = 0; $i -lt 5 -and $folder -and -not $game; $i++) {
+        if (Is-Rose $folder) { $game = $folder }
+        $folder = [IO.Path]::GetDirectoryName($folder)
+    }
+    if (-not $game) {
         $usual = @()
         if ($env:ProgramFiles) { $usual += (Path-Of $env:ProgramFiles 'ROSE Online') }
         if (${env:ProgramFiles(x86)}) { $usual += (Path-Of ${env:ProgramFiles(x86)} 'ROSE Online') }
@@ -450,7 +456,7 @@ try {
         exit 0
     }
     if (Has (Path-Of $game 'updater' 'themes.json')) {
-        [void](Box "A launcher already keeps the themes in this folder up to date, so nothing was changed.`n`n$game")
+        [void](Box "A launcher already keeps the themes in this folder up to date, so nothing was changed.`n`n$game`n`nIs your ROSE Online in another folder? Put this file in that one and start it there.")
         exit 0
     }
     $place = Path-Of $game 'Data' 'ui' 'themes'

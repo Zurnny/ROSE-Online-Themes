@@ -9,7 +9,7 @@ Package of themes for the ROSE Online Game
 - **Marked shops stand out**: when you mark a player's shop, its sign gets a gold glow and a pin on top, so you find it again in a crowd. As a single add-on it is part of Marked Shops and Directions.
 - **Where a clan member is**: point at a name in the chat. If it is someone from your clan, you see which map they are on, or when they were last online. If there is nothing, open the Clan window once.
 - **Store matching**: a button at the bottom right of the storage window. One click puts the stacks from your bag in that you already have in storage. Open your inventory too. It starts with materials only. For consumables too, or no button at all: Add-ons window, under Items & Crafting.
-- **Fixed**: the golden trail could end up far below your character after you turned the camera and the mouse ran over a window.
+- **Fixed**: the golden trail could end up far below your character after you turned the camera and the mouse ran over a window. And now and then, settings, gear sets and logs were no longer saved until you started the game again.
 
 The new things are there as single add-ons too. New on December 31:
 

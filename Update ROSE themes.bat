@@ -48,6 +48,10 @@ $client    = $null              # the download that is running
 $busy      = $false
 $taken     = $false             # "ROSE Add-ons" was taken out on purpose
 $list      = @()                # the add-ons there are
+$stop      = $false             # the window was closed while something ran
+$part      = 0.0                # how full the bar is: 0 to 1
+$files     = 0                  # unpacked so far
+$filesAll  = 0                  # to unpack
 
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -79,6 +83,14 @@ function Tell($text, $kind) {   # the line at the bottom of the window
     $status.Text = $text
     [Windows.Forms.Application]::DoEvents()
 }
+
+# The bar beside "Update all": how much is done, of how much
+function Fill($done, $all) {
+    $now = 0.0
+    if ($all -gt 0) { $now = [Math]::Min(1.0, [double]$done / $all) }
+    if ($now -ne $script:part) { $script:part = $now; $bar.Invalidate() }
+}
+function MB($bytes) { return [string]::Format([Globalization.CultureInfo]::InvariantCulture, '{0:0.00}', $bytes / 1000000.0) }
 
 function Is-Rose($folder) {
     if (-not $folder) { return $false }
@@ -124,13 +136,17 @@ function Is-New($id) {
 }
 
 function Download($url, $file, $what, $size) {
-    Tell "Downloading $what ..."
+    Fill 0 1
+    Tell "Downloading $what"
+    $seen = -1
+    if ($script:stop) { Nice 'Stopped. Nothing was changed.' }
     $script:client = New-Object Net.WebClient
     try {
         $task = $client.DownloadFileTaskAsync($url, $file)
         while (-not $task.IsCompleted) {
             if ($size -gt 0 -and (Has $file)) {
-                $bar.Value = [int][Math]::Min(100.0, 100.0 * (New-Object IO.FileInfo $file).Length / $size)
+                $have = (New-Object IO.FileInfo $file).Length
+                if ($have -ne $seen) { $seen = $have; Fill $have $size; Tell "Downloading $what - $(MB $have) / $(MB $size) MB" }
             }
             [Windows.Forms.Application]::DoEvents()
             Start-Sleep -Milliseconds 40
@@ -141,7 +157,8 @@ function Download($url, $file, $what, $size) {
             if ($why -is [Net.WebException] -and $why.Status -eq 'RequestCanceled') { Nice 'Stopped. Nothing was changed.' }
             Nice "The download didn't work, so nothing was changed. Try again later. ($($why.Message))"
         }
-        $bar.Value = 100
+        Fill 1 1
+        if ($size -gt 0) { Tell "Downloading $what - $(MB $size) / $(MB $size) MB" }
     } finally { $client.Dispose(); $script:client = $null }
 }
 function Open-Zip($file) {
@@ -149,8 +166,19 @@ function Open-Zip($file) {
     catch { Nice 'The download is damaged, so nothing was changed. Try again in a few minutes.' }
 }
 function Close-Zip { if ($script:archive) { $script:archive.Dispose(); $script:archive = $null } }
+# How many files Unpack will find under these folders, for the bar
+function Count-Files($folders) {
+    $script:files = 0
+    $script:filesAll = 0
+    foreach ($entry in $archive.Entries) {
+        $name = $entry.FullName.Replace('\', '/')
+        if ($name.EndsWith('/')) { continue }
+        foreach ($under in $folders) { if ($name.StartsWith($under)) { $script:filesAll++ } }
+    }
+    Fill 0 1
+}
 # Unpacks what is under one folder of the zip. Nothing that leads out of the folder, and nothing Windows could run.
-function Unpack($under, $to) {
+function Unpack($under, $to, $what) {
     $count = 0
     foreach ($entry in $archive.Entries) {
         $name = $entry.FullName.Replace('\', '/')
@@ -163,7 +191,8 @@ function Unpack($under, $to) {
         Folder ([IO.Path]::GetDirectoryName($file))
         [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $file, $true)
         $count++
-        if ($count % 20 -eq 0) { [Windows.Forms.Application]::DoEvents() }
+        $script:files++
+        if ($files % 4 -eq 0 -or $files -eq $filesAll) { Fill $files $filesAll; Tell "Installing $what - $files / $filesAll" }
     }
     return $count
 }
@@ -202,10 +231,10 @@ function Clean-Up {
 function Put-Full {
     $file = Path-Of $work 'themes.zip'
     Download $ThemesZip $file 'Steampunk and ROSE + Extras' $newFull.Size
-    Tell 'Unpacking ...'
     Open-Zip $file
+    Count-Files @($Full | ForEach-Object { "Data/ui/themes/$_/" })
     foreach ($theme in $Full) {
-        $count = Unpack "Data/ui/themes/$theme/" (Path-Of $work 'new' $theme)
+        $count = Unpack "Data/ui/themes/$theme/" (Path-Of $work 'new' $theme) 'Steampunk and ROSE + Extras'
         if ($count -lt 50 -or -not (Has (Path-Of $work 'new' $theme 'theme.toml'))) { Nice 'The zip on the page isn''t complete, so nothing was changed. Try again later.' }
         [IO.File]::WriteAllText((Path-Of $work 'new' $theme $Mark), $newFull.Tag)
     }
@@ -219,12 +248,12 @@ function Put-Addons {
     if ($picked.Count -eq 0) { Nice 'Tick at least one add-on first.' }
     $file = Path-Of $work 'add-ons.zip'
     Download $AddonsZip $file 'the add-ons' $newAddons.Size
-    Tell 'Unpacking ...'
     Open-Zip $file
+    Count-Files (@('Data/ui/themes/rose_addons/') + @($picked | ForEach-Object { "add-ons/$($_.Tag.Id)/" }))
     $new = Path-Of $work 'new' 'rose_addons'
-    $count = Unpack 'Data/ui/themes/rose_addons/' $new
+    $count = Unpack 'Data/ui/themes/rose_addons/' $new 'the add-ons'
     if ($count -lt 50 -or -not (Has (Path-Of $new 'theme.toml'))) { Nice 'The zip on the page isn''t complete, so nothing was changed. Try again later.' }
-    foreach ($b in $picked) { [void](Unpack "add-ons/$($b.Tag.Id)/" (Path-Of $new 'addons' $b.Tag.Id)) }
+    foreach ($b in $picked) { [void](Unpack "add-ons/$($b.Tag.Id)/" (Path-Of $new 'addons' $b.Tag.Id) 'the add-ons') }
     [IO.File]::WriteAllText((Path-Of $new $Mark), $newAddons.Tag)
     Close-Zip
     Wait-For-Game
@@ -261,8 +290,10 @@ function Update-All {
 function Run($action) {
     if ($script:busy) { return }
     $script:busy = $true
+    $script:stop = $false
     Show-State
-    $bar.Value = 0
+    Fill 0 1
+    $status.Height = 24        # makes room for the bar
     $bar.Visible = $true
     try {
         Folder $work
@@ -274,6 +305,7 @@ function Run($action) {
     }
     try { Clean-Up } catch { }   # (what can't be removed now goes at the next start)
     $bar.Visible = $false
+    $status.Height = 64
     $script:busy = $false
     Show-State
 }
@@ -344,10 +376,31 @@ $all  = Button $b2 12 368 90 28 'Tick all'
 $none = Button $b2 108 368 90 28 'Untick all'
 $out  = Button $b2 560 368 186 28 'Remove ROSE Add-ons'
 
-$status = Line $form 14 553 500 48 ''
-$bar = New-Object Windows.Forms.ProgressBar
-$bar = Put $bar $form 14 604 500 12 ''
+$status = Line $form 14 553 500 64 ''
+$bar = New-Object Windows.Forms.PictureBox      # (a picture box doesn't flicker)
+$bar = Put $bar $form 14 580 500 34 ''
 $bar.Visible = $false
+$bar.Add_Paint({
+    param($from, $on)
+    $g = $on.Graphics
+    $w = $bar.Width; $h = $bar.Height
+    $long = [int]($w * $script:part)
+    $g.Clear((Color 14 14 13))
+    if ($long -gt 0) {
+        $blue = New-Object Drawing.SolidBrush (Color 40 105 215)
+        $g.FillRectangle($blue, 0, 0, $long, $h)
+        $blue.Dispose()
+    }
+    $edge = New-Object Drawing.Pen (Color 90 88 80)
+    $g.DrawRectangle($edge, 0, 0, $w - 1, $h - 1)
+    $edge.Dispose()
+    # The number sits at the end of the blue, or beside it while that is too short
+    $text = "$([int][Math]::Floor(100 * $script:part))%"
+    $size = $g.MeasureString($text, $bold)
+    $x = $long - $size.Width - 6
+    if ($x -lt 6) { $x = $long + 6 }
+    $g.DrawString($text, $bold, [Drawing.Brushes]::White, [single]$x, [single](($h - $size.Height) / 2))
+})
 $goAll = Button $form 522 580 146 34 'Update all' $true
 $close = Button $form 676 580 100 34 'Close'
 $boxes = @()
@@ -464,6 +517,7 @@ $close.Add_Click({ $form.Close() })
 $form.Add_FormClosing({
     if ($script:busy) {   # a download is stopped; the short part after it is finished first
         $_.Cancel = $true
+        $script:stop = $true
         if ($script:client) { $script:client.CancelAsync() }
     }
 })

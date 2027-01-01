@@ -4,13 +4,17 @@ Package of themes for the ROSE Online Game
 - **Steampunk** and **ROSE + Extras**: two full themes with every add-on built in. You can switch each add-on on or off in the game.
 - **ROSE Add-ons**: the game's normal look with only the add-ons you pick.
 
-**Version: December 31, 2026.** New:
+**Version: January 1, 2027.** New:
+
+- **Store matching**: a button at the bottom right of the storage window. One click puts the stacks from your bag in that you already have in storage. Open your inventory too. It starts with materials only. For consumables too, or no button at all: Add-ons window, under Items & Crafting.
+
+It is also there as a single add-on. New on December 31:
 
 - **More languages**: Spanish, Filipino, Russian, German, Vietnamese, Japanese and Traditional Chinese for the windows, next to the game's own English, Portuguese and French. Pick one in Options > Interface > Language.
 - **Translated speech bubbles**: when a player near you writes in another of these ten languages, a rough translation into yours shows under their words.
 - **Group names where you want them**: hold Shift and drag a name in the group list to change the order, or drop it anywhere on the screen.
 
-All three are also there as single add-ons.
+These three are single add-ons too.
 
 Also new since December 28: a golden trail on the ground that leads you, gear and costume sets (Quick Change), a third skill bar, and a What's new window that opens once after each update. If your version is from before 11:30 PM (New York time) on December 30, please update: the game could crash when a window closed.
 

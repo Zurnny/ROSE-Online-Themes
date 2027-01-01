@@ -6,15 +6,17 @@ Package of themes for the ROSE Online Game
 
 **Version: January 1, 2027.** New:
 
+- **Marked shops stand out**: when you mark a player's shop, its sign gets a gold glow and a pin on top, so you find it again in a crowd. As a single add-on it is part of Marked Shops and Directions.
+- **Where a clan member is**: point at a name in the chat. If it is someone from your clan, you see which map they are on, or when they were last online. If there is nothing, open the Clan window once.
 - **Store matching**: a button at the bottom right of the storage window. One click puts the stacks from your bag in that you already have in storage. Open your inventory too. It starts with materials only. For consumables too, or no button at all: Add-ons window, under Items & Crafting.
 
-It is also there as a single add-on. New on December 31:
+All three are there as single add-ons too. New on December 31:
 
 - **More languages**: Spanish, Filipino, Russian, German, Vietnamese, Japanese and Traditional Chinese for the windows, next to the game's own English, Portuguese and French. Pick one in Options > Interface > Language.
 - **Translated speech bubbles**: when a player near you writes in another of these ten languages, a rough translation into yours shows under their words.
 - **Group names where you want them**: hold Shift and drag a name in the group list to change the order, or drop it anywhere on the screen.
 
-These three are single add-ons too.
+These are single add-ons as well.
 
 Also new since December 28: a golden trail on the ground that leads you, gear and costume sets (Quick Change), a third skill bar, and a What's new window that opens once after each update. If your version is from before 11 AM (New York time) on January 1, please update: the game could crash when you pressed Escape after a click in the What's new window or the Add-ons window.
 

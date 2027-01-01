@@ -11,6 +11,7 @@ hud_layout|Zulie and Class on the HUD|Zulie on the HUD, and where your class is 
 shield_mana_bars|Shield and Mana Bars|Larger shield and mana bars over heads, in four sizes.
 arena_group_tabs|Arenas and Group Tabs|The Arenas and Group windows as one window with two tabs.
 clan_online|Clan Members Online|How many of your clan are online, on top of a chat tab for clan chat.
+clan_where|Clan Member's Map in the Chat|Point at a name in the chat: if it is someone from your clan, you see which map they are on.
 buff_icons|Buff Icons|Show, hide and resize the buff icons in party and group.
 low_hp_rows|Low HP Rows|Party and group rows turn orange when low, red when dead.
 sort_button|Sort Button|Shows your inventory and storage sorted by type, quality, name or amount.

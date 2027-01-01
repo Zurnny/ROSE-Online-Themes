@@ -16,7 +16,7 @@ It is also there as a single add-on. New on December 31:
 
 These three are single add-ons too.
 
-Also new since December 28: a golden trail on the ground that leads you, gear and costume sets (Quick Change), a third skill bar, and a What's new window that opens once after each update. If your version is from before 11:30 PM (New York time) on December 30, please update: the game could crash when a window closed.
+Also new since December 28: a golden trail on the ground that leads you, gear and costume sets (Quick Change), a third skill bar, and a What's new window that opens once after each update. If your version is from before 11 AM (New York time) on January 1, please update: the game could crash when you pressed Escape after a click in the What's new window or the Add-ons window.
 
 ### Languages in short
 

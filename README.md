@@ -4,7 +4,7 @@ Package of themes for the ROSE Online Game
 - **Steampunk** and **ROSE + Extras**: two full themes with every add-on built in. You can switch each add-on on or off in the game.
 - **ROSE Add-ons**: the game's normal look with only the add-ons you pick.
 
-**Version: January 1, 2027.** New:
+**Version: January 2, 2027.** New:
 
 - **Fold the party window**: the round button in its corner folds the members and the buttons away. "Party" and its level stay, and next to the level you see how many are in the party, like 3/10. The Summon Gauge folds the same way: point at it to see its button.
 - **Finished quests**: the title of the Quest Tracker shows how many of your quests are finished, like 2/6, also while it is folded.
@@ -13,6 +13,7 @@ Package of themes for the ROSE Online Game
 - **Marked shops stand out**: when you mark a player's shop, its sign gets a gold glow and a pin on top, so you find it again in a crowd. As a single add-on it is part of Marked Shops and Directions.
 - **Where a clan member is**: point at a name in the chat. If it is someone from your clan, you see which map they are on, or when they were last online. If there is nothing, open the Clan window once.
 - **Store matching**: a button at the bottom right of the storage window. One click puts the stacks from your bag in that you already have in storage. Open your inventory too. It starts with materials only. For consumables too, or no button at all: Add-ons window, under Items & Crafting.
+- **Fixed**: the Event Log no longer fills with messages about a font when a quest changes while the Quest Journal is open.
 - **Fixed**: the golden trail could end up far below your character after you turned the camera and the mouse ran over a window. And now and then, settings, gear sets and logs were no longer saved until you started the game again.
 
 The new things are there as single add-ons too: Party Window Fold, Quest Count and Quiet Monsters are new, the key is part of Drop Labels, and the folding gauge is part of Summon Info. New on December 31:

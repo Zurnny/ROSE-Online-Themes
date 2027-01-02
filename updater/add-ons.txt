@@ -2,7 +2,7 @@ dps_meter|DPS Meter|Your damage per second under the target, with a countdown to
 monster_info|Monster Info|A monster's class, element and stats at the target.
 monster_levels|Monster Levels|The level above monster names.
 fight_review|Fight Review|A summary after a longer fight: time, damage, average, best 10 seconds and your best time.
-summon_info|Summon Info|HP, range and a low-HP warning for your summons.
+summon_info|Summon Info|HP, range and a low-HP warning for your summons, and a button that folds the Summon Gauge away.
 character_tabs|Character Info Tabs|Character Info in four tabs: Stats, Combat, Currency and EXP.
 exp_zulie_per_hour|EXP and Zulie per Hour|Point at the EXP bar, or at Zulie in Character Info.
 third_bar|Third Skill Bar|Another page of your first skill bar, always on the screen, with keys of its own. Off at the start: Add-ons window, HUD.
@@ -13,12 +13,13 @@ arena_group_tabs|Arenas and Group Tabs|The Arenas and Group windows as one windo
 clan_online|Clan Members Online|How many of your clan are online, on top of a chat tab for clan chat.
 clan_where|Clan Member's Map in the Chat|Point at a name in the chat: if it is someone from your clan, you see which map they are on.
 buff_icons|Buff Icons|Show, hide and resize the buff icons in party and group.
+party_fold|Party Window Fold|A button that folds the party window away, and how many members are in the party.
 low_hp_rows|Low HP Rows|Party and group rows turn orange when low, red when dead.
 sort_button|Sort Button|Shows your inventory and storage sorted by type, quality, name or amount.
 quick_change|Quick Change|Two gear sets and two costume sets for each character: save what you wear, change with one click. It works out of combat.
 store_matching|Store Matching|A button in the storage window: one click puts the stacks from your bag in that you already have in storage. It starts with materials only: Add-ons window, Items & Crafting.
 max_craft|Max Craft|A Max button in the crafting window.
-item_label_background|Drop Labels|The names of dropped items: a background, a border in the color of the name, and three sizes.
+item_label_background|Drop Labels|The names of dropped items: a background, a border in the color of the name, three sizes, and a key of your own that hides them.
 message_colors|Message Colors|Your own color for each kind of chat message (Options > Chat).
 shops_directions|Marked Shops and Directions|Mark shops, keep places on the World Map, and follow a golden trail to them.
 compass|Compass|A compass round the minimap, and a minimap that turns with you.
@@ -27,11 +28,13 @@ dungeon_log|Dungeon Timer and Log|A dungeon timer, and a log of each character's
 loot_log|Loot Log|What you picked up, sold, bought and traded, with a button on the minimap.
 world_map|World Map|Planet tabs that show how the maps connect, search, gates to click, the way on the map, and a small map to keep open. It can lead you to a place if you also take Marked Shops and Directions.
 quest_journal|Quest Journal|A tab in the quest window with the quests of the game by planet and map: who starts them, what to do, and what you have done. It can lead you to the next step if you also take Marked Shops and Directions.
+quest_count|Quest Count|How many of your quests are finished, next to the title of the Quest Tracker.
 dungeon_maps|Dungeon Maps|Maps with bosses, quests and a to-do list in the World Map. They are in the World Map.
 controller_layout|Controller Layout|A picture of your controller with what each button does (Options > Gamepad).
 chat_keys|Chat Lets Go of the Keys|Your F keys and number keys work again when you are not writing in the chat.
 languages|More Languages|Spanish, Filipino, Russian, German, Vietnamese, Japanese and Chinese for the windows (Options > Interface > Language).
 chat_tr|Translated Speech Bubbles|What players near you write, with a rough translation in your language under it.
+monster_bubbles|Quiet Monsters|Hides the speech bubbles of monsters and summons, always or only while you have summons out.
 group_names|Group Names|Hold Shift and drag the names in the group list: in your own order, or anywhere on the screen.
 number_pad|Number Pad 7-8-9|The number pad with 7-8-9 on top, like a keyboard.
 accessibility|Accessibility and Color Blind|High contrast, less flashing, easier clicking, and color blind colors.
